@@ -1,0 +1,1 @@
+const a=90;function t(a,t,n=80){return Math.abs(a)<n||Math.abs(a)<1.5*Math.abs(t)?null:a>0?"direita":"esquerda"}function n(a,t,n=80){if(Math.abs(a)<Math.abs(t))return 0;const s=Math.abs(a),r=s<=n?s:n+.3*(s-n);return Math.sign(a)*Math.min(r,1.6*n)}function s(a,t,n,s=90){return n<=0&&a>=s&&Math.abs(t)<.6*a}export{a as L,n as a,t as d,s as p};

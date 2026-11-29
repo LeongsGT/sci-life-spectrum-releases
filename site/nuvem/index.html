@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+  <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- iPhone: "Adicionar à Tela de Início" abre em tela cheia, com o nome curto -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Sci Life" />
+    <meta name="theme-color" content="#020617" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <title>Sci Life Spectrum</title>
+    <script>
+      // Aplica a aparência e o tema de cor salvos antes do primeiro desenho (evita a tela piscar no tema errado)
+      (function () {
+        try {
+          var a = localStorage.getItem('scilife_appearance') || 'dark';
+          if (a === 'system') a = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          var t = localStorage.getItem('scilife_color_theme') || 'spectrum';
+          document.documentElement.dataset.theme = t;
+          document.documentElement.dataset.mode = a;
+          // Efeitos desligados (Aparência e janela): a abertura não aparece
+          var ef = localStorage.getItem('spectrum:efeitos_nivel');
+          if (ef) document.documentElement.dataset.efeitos = ef;
+          // "Reduzir movimento" do app (Aparência e janela; o banco é quem manda, isto é o espelho)
+          if (localStorage.getItem('spectrum:movimento') === 'reduzido') document.documentElement.dataset.motion = 'reduzido';
+          if (a === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+          }
+        } catch (e) {
+          document.documentElement.dataset.theme = 'spectrum';
+          document.documentElement.dataset.mode = 'dark';
+        }
+      })();
+    </script>
+    <style>
+      /* Abertura (src/abertura.ts e shared/ui/abertura.ts): a marca aparece enquanto o app carrega,
+         e a tela entra subindo de leve quando fica pronta. Não segura nada: some sozinha, não
+         recebe clique, e com "reduzir movimento" no sistema não anima. */
+      #abertura { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; pointer-events: none;
+        transition: opacity 420ms ease, transform 420ms cubic-bezier(.2,.8,.2,1); }
+      #abertura .marca { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      #abertura img { width: 72px; height: 72px; border-radius: 20px; opacity: 0;
+        animation: abertura-marca 560ms cubic-bezier(.2,.8,.2,1) forwards; box-shadow: 0 0 0 0 rgba(45,212,191,.35); }
+      #abertura .nome { font: 800 20px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -.01em; opacity: 0;
+        animation: abertura-nome 520ms 140ms cubic-bezier(.2,.8,.2,1) forwards; }
+      #abertura .linha { width: 120px; height: 2px; border-radius: 2px; overflow: hidden; opacity: 0; animation: abertura-nome 400ms 260ms ease forwards; }
+      #abertura .linha::after { content: ''; display: block; width: 40%; height: 100%; border-radius: 2px;
+        background: linear-gradient(90deg, transparent, rgb(45 212 191), transparent); animation: abertura-corre 900ms 300ms ease-in-out infinite; }
+      html.abertura-saindo #abertura { opacity: 0; transform: scale(1.04); }
+      html.abertura-saindo #root { animation: abertura-entrada 520ms cubic-bezier(.2,.8,.2,1) both; }
+      @keyframes abertura-marca { from { opacity: 0; transform: scale(.82); } 70% { box-shadow: 0 0 0 14px rgba(45,212,191,0); } to { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(45,212,191,0); } }
+      @keyframes abertura-nome { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @keyframes abertura-corre { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+      @keyframes abertura-entrada { from { opacity: 0; transform: translateY(10px) scale(.995); } to { opacity: 1; transform: none; } }
+      /* Efeitos desligados (Aparência e janela): sem abertura. Movimento reduzido (no app ou no sistema):
+         a marca aparece parada e sai sem animar. */
+      html[data-efeitos='desligado'] #abertura { display: none; }
+      html[data-motion='reduzido'] #abertura, html[data-motion='reduzido'] #abertura *, html[data-motion='reduzido'] #abertura .linha::after,
+      html[data-motion='reduzido'].abertura-saindo #root { animation: none !important; transition: none !important; }
+      html[data-motion='reduzido'] #abertura img, html[data-motion='reduzido'] #abertura .nome, html[data-motion='reduzido'] #abertura .linha { opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        #abertura, #abertura *, #abertura .linha::after, html.abertura-saindo #root { animation: none !important; transition: none !important; }
+        #abertura img, #abertura .nome, #abertura .linha { opacity: 1; }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-Iyv72D54.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-react-iE7PB1em.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-core-Dyn16sMt.js">
+    <link rel="stylesheet" crossorigin href="./assets/vendor-core-BsATLV94.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cf1wcPlN.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body class="bg-slate-950 text-slate-100 antialiased selection:bg-teal-500/35">
+    <div id="abertura" class="bg-slate-950" aria-hidden="true">
+      <div class="marca">
+        <img src="./icon-192.png" alt="" />
+        <div class="nome text-white">Sci Life <span class="text-teal-400">Spectrum</span></div>
+        <div class="linha bg-slate-800"></div>
+      </div>
+    </div>
+    <script>
+      // Se a tela não chegar a avisar que está pronta (erro antes de desenhar), a abertura não fica
+      // por cima de nada: sai sozinha em 6 segundos.
+      setTimeout(function () { var a = document.getElementById('abertura'); if (a) a.remove(); }, 6000);
+    </script>
+    <div id="root"></div>
+  </body>
+</html>

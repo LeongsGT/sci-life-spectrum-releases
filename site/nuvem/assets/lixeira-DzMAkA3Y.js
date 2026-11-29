@@ -1,0 +1,1 @@
+const e=30,o={tarefa:{nome:"Tarefa",icone:"✅"},evento:{nome:"Evento da Agenda",icone:"📅"},questao:{nome:"Questão",icone:"🧠"},paciente:{nome:"Paciente (com os atendimentos)",icone:"🩺"},atendimento:{nome:"Atendimento",icone:"📝"},arquivo:{nome:"Arquivo da Biblioteca",icone:"📚"},prescricao:{nome:"Prescrição",icone:"💊"}};export{e as D,o as R};
