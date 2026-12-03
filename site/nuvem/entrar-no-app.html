@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Entrando no Sci Life Spectrum</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+  main{max-width:420px;padding:32px;text-align:center}
+  h1{font-size:20px;margin:0 0 12px}
+  p{color:#cbd5e1;line-height:1.5}
+  .ok{color:#2dd4bf}.erro{color:#fb7185}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titulo">Entrando no app…</h1>
+  <p id="texto">Só um instante.</p>
+</main>
+<script>
+// Volta do Google para o login da janela do app no PC (src/modules/auth/googleSignIn.ts, googlePelaJanelaDoApp).
+// A sessão vem no fim do endereço (#access_token=…) e vai direto para o servidor, que a entrega à janela.
+// Esta aba não guarda nada: a janela do app fica sendo a única dona do login.
+(function () {
+  var titulo = document.getElementById('titulo');
+  var texto = document.getElementById('texto');
+  var fim = function (ok, msg) {
+    titulo.textContent = ok ? '✓ Pronto! Pode voltar ao app.' : 'Não deu para entrar';
+    titulo.className = ok ? 'ok' : 'erro';
+    texto.textContent = msg;
+  };
+  var q = new URLSearchParams(location.search);
+  var h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  history.replaceState(null, '', location.pathname);
+  var erro = h.get('error_description') || q.get('error_description') || h.get('error') || q.get('error');
+  if (erro) return fim(false, 'O Google não concluiu o login: ' + erro.replace(/\+/g, ' '));
+  var id = q.get('id') || '';
+  var access_token = h.get('access_token') || '';
+  var refresh_token = h.get('refresh_token') || '';
+  if (!id || !access_token || !refresh_token) return fim(false, 'O login não voltou completo. Volte ao app e toque em "Continuar com Google" de novo.');
+  fetch('/tela-login-entrega', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id, access_token: access_token, refresh_token: refresh_token }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { j && j.ok ? fim(true, 'O app já entrou na sua conta. Você pode fechar esta aba.') : fim(false, (j && j.error) || 'O app não recebeu o login.'); })
+    .catch(function () { fim(false, 'Sem conexão com o servidor. Tente de novo.'); });
+})();
+</script>
+</body>
+</html>
