@@ -44,7 +44,7 @@
         transition: opacity 420ms ease, transform 420ms cubic-bezier(.2,.8,.2,1); }
       #abertura .marca { display: flex; flex-direction: column; align-items: center; gap: 14px; }
       #abertura img { width: 72px; height: 72px; border-radius: 20px; opacity: 0;
-        animation: abertura-marca 560ms cubic-bezier(.2,.8,.2,1) forwards; box-shadow: 0 0 0 0 rgba(45,212,191,.35); }
+        animation: abertura-marca 560ms cubic-bezier(.2,.8,.2,1) forwards, abertura-respira 1200ms 600ms ease-in-out infinite alternate; box-shadow: 0 0 0 0 rgba(45,212,191,.35); }
       #abertura .nome { font: 800 20px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -.01em; opacity: 0;
         animation: abertura-nome 520ms 140ms cubic-bezier(.2,.8,.2,1) forwards; }
       #abertura .linha { width: 120px; height: 2px; border-radius: 2px; overflow: hidden; opacity: 0; animation: abertura-nome 400ms 260ms ease forwards; }
@@ -53,6 +53,8 @@
       html.abertura-saindo #abertura { opacity: 0; transform: scale(1.04); }
       html.abertura-saindo #root { animation: abertura-entrada 520ms cubic-bezier(.2,.8,.2,1) both; }
       @keyframes abertura-marca { from { opacity: 0; transform: scale(.82); } 70% { box-shadow: 0 0 0 14px rgba(45,212,191,0); } to { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(45,212,191,0); } }
+      /* enquanto confere a sessão, a marca respira (plano 200, item 48) */
+      @keyframes abertura-respira { from { scale: 1; } to { scale: 1.05; } }
       @keyframes abertura-nome { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
       @keyframes abertura-corre { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
       @keyframes abertura-entrada { from { opacity: 0; transform: translateY(10px) scale(.995); } to { opacity: 1; transform: none; } }
@@ -67,11 +69,11 @@
         #abertura img, #abertura .nome, #abertura .linha { opacity: 1; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-Ry4gecVG.js"></script>
+    <script type="module" crossorigin src="./assets/index-qRbX3mjB.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-react-iE7PB1em.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-core-Dyn16sMt.js">
     <link rel="stylesheet" crossorigin href="./assets/vendor-core-BsATLV94.css">
-    <link rel="stylesheet" crossorigin href="./assets/index-DiQdUnGq.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-jrGorqLT.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body class="bg-slate-950 text-slate-100 antialiased selection:bg-teal-500/35">
     <div id="abertura" class="bg-slate-950" aria-hidden="true">

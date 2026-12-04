@@ -1,0 +1,1 @@
+import"./tagsDaIA-BGiKQhZq.js";const a=10;function r(a){return(Array.isArray(a)?a:[]).map((a,r)=>({q:a,i:r})).filter(({q:a})=>(null==a?void 0:a.aprovada)&&!(null==a?void 0:a.descartada)&&!String((null==a?void 0:a.explicacao)||"").trim()).map(({i:a})=>a)}export{a as M,r as s};
