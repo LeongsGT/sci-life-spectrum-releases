@@ -59,3 +59,5 @@ body.site{display:block;padding:0}
 .beta .cta-sec{margin-top:12px}
 .foot p{font-size:13px;margin:0 0 6px}
 .foot small{display:block;margin-top:6px;color:var(--muted);font-size:12px}
+.passeio{margin:28px 0;text-align:center}
+.passeio video{width:100%;max-width:960px;height:auto;display:block;margin:12px auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
