@@ -1,0 +1,1 @@
+const a=["plantao_obrigatorio","plantao","plantao_remunerado","extracurricular"],r={plantao_obrigatorio:"Obrigatório",plantao:"Obrigatório",plantao_remunerado:"Remunerado",extracurricular:"Extracurricular"},o=a=>r[a]||"Plantão",t=a=>"plantao_remunerado"===a||"extracurricular"===a;export{a as T,t as e,o as r};
