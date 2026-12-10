@@ -1,0 +1,74 @@
+# Vigia do servidor (plano de 100, item 86): de fora, de graça, a cada 15 minutos.
+# Bate na tela e no motor do servidor da Azure. Se os dois não responderem em três tentativas
+# seguidas, abre um aviso aqui (o GitHub manda por e-mail a quem acompanha o repositório). Quando o
+# servidor volta, o aviso ganha um comentário com o tempo fora do ar e fecha sozinho.
+# Por que olhar o motor e não só a tela: a tela pode responder mesmo com o motor caído, e o app
+# sem motor não grava nada. O motor sem chave responde 401 — é esse "não" que prova que ele está vivo.
+name: Vigia do servidor
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: vigia
+  cancel-in-progress: false
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASE: https://servidor.scispectrum.dpdns.org
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ROTULO: servidor-fora
+    steps:
+      - name: Conferir tela e motor
+        id: conf
+        run: |
+          ok=0
+          for tentativa in 1 2 3; do
+            tela=$(curl -s -o /tmp/tela.html -w '%{http_code}' --max-time 20 "$BASE/" || echo 000)
+            motor=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST -H 'content-type: application/json' \
+              --data '{"channel":"get-tasks","args":[]}' "$BASE/invoke" || echo 000)
+            if [ "$tela" = "200" ] && grep -qE '<div id="root"|type="module"' /tmp/tela.html && [ "$motor" = "401" ]; then ok=1; break; fi
+            echo "tentativa $tentativa: tela $tela, motor $motor"
+            sleep 20
+          done
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          echo "detalhe=tela $tela · motor $motor" >> "$GITHUB_OUTPUT"
+
+      - name: Avisar ou fechar o aviso
+        run: |
+          gh label create "$ROTULO" --color B60205 --description "Aberto pelo vigia quando o servidor não responde" --force >/dev/null
+          aberto=$(gh issue list --label "$ROTULO" --state open --json number --jq '.[0].number // empty')
+          agora=$(TZ=America/Sao_Paulo date '+%d/%m às %H:%M')
+          if [ "${{ steps.conf.outputs.ok }}" = "1" ]; then
+            if [ -n "$aberto" ]; then
+              desde=$(gh issue view "$aberto" --json createdAt --jq .createdAt)
+              min=$(( ( $(date +%s) - $(date -d "$desde" +%s) ) / 60 ))
+              gh issue comment "$aberto" --body "Voltou em $agora (horário de Brasília). Ficou fora por cerca de $min minutos."
+              gh issue close "$aberto"
+            fi
+            echo "servidor no ar"
+          else
+            if [ -z "$aberto" ]; then
+              gh issue create --label "$ROTULO" \
+                --title "Servidor fora do ar desde $agora" \
+                --body "O vigia tentou três vezes e o servidor não respondeu como devia (${{ steps.conf.outputs.detalhe }}).
+
+          Tela 000 ou 5xx: a VM ou o Caddy caiu — confira a VM no portal da Azure.
+          Tela 200 com motor fora de 401: o motor caiu e o systemd não conseguiu subir — \`sudo systemctl status scilife\` na VM.
+
+          Este aviso fecha sozinho quando o servidor voltar."
+            else
+              echo "aviso #$aberto já aberto; nada novo"
+            fi
+            # Sem "exit 1" de propósito: a execução vermelha mandaria um e-mail a cada 15 minutos
+            # enquanto o servidor estiver fora. O aviso aberto é o único recado.
+          fi
