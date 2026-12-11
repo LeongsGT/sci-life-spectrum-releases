@@ -51,6 +51,9 @@
       #abertura .linha::after { content: ''; display: block; width: 40%; height: 100%; border-radius: 2px;
         background: linear-gradient(90deg, transparent, rgb(45 212 191), transparent); animation: abertura-corre 900ms 300ms ease-in-out infinite; }
       html.abertura-saindo #abertura { opacity: 0; transform: scale(1.04); }
+      /* a marca voa até o logo do menu (src/abertura.ts, voarAteOMenu): o nome e a linha só somem */
+      html.abertura-voando #abertura .nome, html.abertura-voando #abertura .linha { opacity: 0 !important; transition: opacity 200ms ease; animation: none; }
+      html.abertura-voando #root { animation: abertura-entrada 520ms cubic-bezier(.2,.8,.2,1) both; }
       html.abertura-saindo #root { animation: abertura-entrada 520ms cubic-bezier(.2,.8,.2,1) both; }
       @keyframes abertura-marca { from { opacity: 0; transform: scale(.82); } 70% { box-shadow: 0 0 0 14px rgba(45,212,191,0); } to { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(45,212,191,0); } }
       /* enquanto confere a sessão, a marca respira (plano 200, item 48) */
@@ -69,11 +72,11 @@
         #abertura img, #abertura .nome, #abertura .linha { opacity: 1; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-CV_R908O.js"></script>
+    <script type="module" crossorigin src="./assets/index-C8NZ6QAi.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-react-Cn0NSfl6.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-core-Cpk5hynU.js">
     <link rel="stylesheet" crossorigin href="./assets/vendor-core-BsATLV94.css">
-    <link rel="stylesheet" crossorigin href="./assets/index-zD2AxPMD.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BcDf7D1z.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body class="bg-slate-950 text-slate-100 antialiased selection:bg-teal-500/35">
     <div id="abertura" class="bg-slate-950" aria-hidden="true">
