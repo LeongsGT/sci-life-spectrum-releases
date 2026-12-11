@@ -1,0 +1,1 @@
+import{a as e}from"./vendor-react-Cn0NSfl6.js";function t(){const[t,a]=e.useState(()=>new Set);return{ocultos:t,ocultar:e.useCallback(e=>a(t=>new Set(t).add(e)),[]),mostrar:e.useCallback(e=>a(t=>{const a=new Set(t);return a.delete(e),a}),[])}}export{t as u};
