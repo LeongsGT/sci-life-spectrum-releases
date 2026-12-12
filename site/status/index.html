@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status — Sci Life Spectrum</title>
+<meta name="description" content="O Sci Life Spectrum online está no ar?">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/status/status.css">
+</head>
+<body>
+<!-- Página de status pública (plano de movimento, item 157): só "no ar" ou "fora". Ela pergunta ao
+     servidor pela própria tela pública (sem token, sem dado de ninguém) e mostra o resultado; tenta de
+     novo a cada minuto. -->
+<main id="status" aria-live="polite">
+  <h1><span class="bola"></span><span id="texto">Conferindo…</span></h1>
+  <p id="quando"></p>
+  <p><a href="/">Sci Life Spectrum</a></p>
+</main>
+<script>
+  var SERVIDOR = 'https://servidor.scispectrum.dpdns.org/';
+  function conferir() {
+    var fim = new AbortController();
+    var t = setTimeout(function () { fim.abort(); }, 8000);
+    fetch(SERVIDOR + '?status=' + Date.now(), { mode: 'no-cors', cache: 'no-store', signal: fim.signal })
+      .then(function () { mostrar(true); }, function () { mostrar(false); })
+      .finally(function () { clearTimeout(t); });
+  }
+  function mostrar(noAr) {
+    document.getElementById('status').className = noAr ? 'no-ar' : 'fora';
+    document.getElementById('texto').textContent = noAr ? 'No ar' : 'Fora do ar';
+    document.getElementById('quando').textContent = 'Conferido às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + (noAr ? '' : '. Tentamos de novo a cada minuto.');
+  }
+  conferir();
+  setInterval(conferir, 60000);
+</script>
+</body>
+</html>

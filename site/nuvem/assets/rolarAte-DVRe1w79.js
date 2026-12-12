@@ -1,1 +1,0 @@
-function e(o,t,a=30){var c;const r=document.querySelector(o);r?(r.scrollIntoView({block:"start",behavior:"smooth"}),r.classList.add("realce-da-acao"),setTimeout(()=>r.classList.remove("realce-da-acao"),1600),t&&(null==(c=r.querySelector(t))||c.focus({preventScroll:!0}))):a>0&&setTimeout(()=>e(o,t,a-1),100)}export{e as r};

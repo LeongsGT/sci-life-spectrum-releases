@@ -1,0 +1,1 @@
+function r(r,t,o,a){const i=(r,t)=>String(r||"").replace(/[\r\n]+/g," ").trim().slice(0,t);return{tipo:"perfil",apelido:i(r,30)||"Estudante",frase:i(t,120),itens:o.filter(r=>r.mostrar&&String(r.valor).trim()).slice(0,12).map(r=>({rotulo:i(r.rotulo,40),valor:i(r.valor,80)})),atualizado:a}}export{r as m};
