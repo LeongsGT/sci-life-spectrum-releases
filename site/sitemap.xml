@@ -11,6 +11,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://scispectrum.dpdns.org/questoes/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://scispectrum.dpdns.org/novidades/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
